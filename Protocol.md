@@ -18,3 +18,22 @@ PIXEL_CURSOR    | 0     | 0x05                 | Move the graphics cursor to a p
 \|              | 2     | X MSB                | X coordinate
 \|              | 3     | Y LSB                | Y coordinate
 \|              | 4     | Y MSB                | Y coordinate
+TEXT_CURSOR     | 0     | 0x06                 | Like pixel cursor, but in 8x16 multiples
+\|              | 1     | X                    | X coordinate
+\|              | 2     | Y                    | Y coordinate
+FG_COLOR        | 0     | 0x07                 | Set color used for lines, text
+\|              | 1     | Color LSB            | color
+\|              | 2     | Color LSB            | color
+BG_COLOR        | 0     | 0x08                 | Set color used for text background and fill rects
+\|              | 1     | Color LSB            | color
+\|              | 2     | Color LSB            | color
+PUSH_CURSOR     | 0     | 0x09                 | Push the current cursor to the cursor stack
+POP_CURSOR      | 0     | 0x0A                 | Pop the cursor from the cursor stack
+BLINK_CURSOR    | 0     | 0x0B                 | Sets visibility of blinking cursor
+\|              | 1     | State                | Non-zero for visible
+FILL_RECT       | 0     | 0x14                 | Fills a rectangle with the current BG color
+\|              | 1     | Width LSB            | Width of the rectangle starting at current cursor
+\|              | 2     | Width MSB            | \|
+\|              | 3     | Height LSB           | Height of the rectangle starting at current cursor
+\|              | 4     | Height MSB           | \|
+
