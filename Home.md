@@ -1,1 +1,2 @@
-Welcome to the rpigpu wiki!
+Look at the [Protocol](https://github.com/amirgeva/rpigpu/wiki/Protocol)
+
