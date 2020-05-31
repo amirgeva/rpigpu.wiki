@@ -4,6 +4,8 @@ The first byte is the command id.   Depending on the command, it may have mandat
 
 All multi-byte parameters are passed little endian, or Least Significant Byte (LSB) first.  The table below indicates this regardless.
 
+Since this protocol has no sync option, if the uart connection is noisy, it's best to pad some nop commands to avoid going out of sync.
+
 List of commands:
 
 Command         | Byte  | Content              | Comments
