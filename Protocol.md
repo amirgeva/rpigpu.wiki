@@ -36,4 +36,28 @@ FILL_RECT       | 0     | 0x14                 | Fills a rectangle with the curr
 \|              | 2     | Width MSB            | \|
 \|              | 3     | Height LSB           | Height of the rectangle starting at current cursor
 \|              | 4     | Height MSB           | \|
+HORZ_LINE       | 0     | 0x15                 | Draw a horizontal line with current FG color
+\|              | 1     | Length LSB           | Starting at the current cursor position
+\|              | 2     | Length MSB           | Starting at the current cursor position
+VERT_LINE       | 0     | 0x16                 | Draw a vertical line with current FG color
+\|              | 1     | Length LSB           | Starting at the current cursor position
+\|              | 2     | Length MSB           | Starting at the current cursor position
+HORZ_PIXELS     | 0     | 0x17                 | Blit a horizontal sequence of pixels
+\|              | 1     | N                    | Number of pixels to follow
+\|              | ....  | (2*N) bytes          | Pixels to blit
+TEXT            | 0     | 0x1E                 | Draw text
+\|              | 1     | N                    | Number of character bytes to follow
+\|              | ....  | N bytes              | Text
+SET_SPRITE      | 0     | 0x28                 | Upload sprite pixels to graphics memory
+\|              | 1     | ID LSB               | Sprite ID (0..159)
+\|              | 2     | ID MSB               | Sprite ID (0..159)
+\|              | ....  | 2048 bytes           | 32x32 pixels of row scan sprite
+DRAW_SPRITE     | 0     | 0x29                 | Draw a previously uploaded sprite to current cursor position
+\|              | 1     | ID LSB               | Sprite ID (0..159)
+\|              | 2     | ID MSB               | Sprite ID (0..159)
+TRANSPARENT_COLOR | 0   | 0x2A                 | Set transparency settings
+\|              | 1     | Enabled              | Non zero to enable color key transparency
+\|              | 2     | Color LSB            | Transparent Color
+\|              | 3     | Color MSB            | Transparent Color
+
 
